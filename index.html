@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElisssPlay - Películas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>MoviePlay</h1>
+        <p>Tu catálogo de películas.</p>
+    </header>
+
+    <main>
+        <section id="ai-section">
+            <h2>Recomendaciones de Películas</h2>
+            <div class="ai-input">
+                <textarea id="ai-preferences" rows="4" placeholder="Cuéntanos tus preferencias para obtener una sugerencia (ej. 'películas de ciencia ficción de los 80')."></textarea>
+                <button id="ai-suggest-btn">Obtener Sugerencia</button>
+            </div>
+            <div id="ai-results"></div>
+        </section>
+
+        <section id="form-section">
+            <h2>Agregar/Editar Película</h2>
+            <form id="movie-form">
+                <input type="hidden" id="movie-id">
+                <input type="text" id="movie-title" placeholder="Título" required>
+                <input type="number" id="movie-duration" placeholder="Duración (minutos)" required>
+                <select id="movie-genre" required>
+                    <option value="" disabled selected>Selecciona un género</option>
+                    <option value="CIENCIA_FICCION">Ciencia Ficción</option>
+                    <option value="DRAMA">Drama</option>
+                    <option value="COMEDY">Comedia</option>
+                    <option value="HORROR">Terror</option>
+                    <option value="ANIMATED">Animada</option>
+                    </select>
+                <input type="date" id="movie-releaseDate" required>
+                <input type="number" step="0.1" min="0" max="5" id="movie-rating" placeholder="Rating (0-5)" required>
+                <label for="movie-state">
+                    <input type="checkbox" id="movie-state"> Disponible
+                </label>
+                <button type="submit" id="form-submit-btn">Agregar Película</button>
+            </form>
+        </section>
+
+        <section id="movie-list-section">
+            <h2>Catálogo de Películas</h2>
+            <div id="movie-list-container">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
